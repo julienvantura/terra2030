@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TERRA 2030 : le média des transitions</title>
+<meta name="description" content="TERRA 2030, projet pédagogique sur la désinformation : IA, climat et énergie, entre ce qu'on lit à la une et ce que disent les données.">
+<meta name="theme-color" content="#0e1a16">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+:root{--bg:#f5f3ee;--ink:#0e1a16;--muted:#5b6862;--accent:#0f8f6a;--blue:#1668d6;--card:#fff;--line:#dedad0;--real:#c2410c}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(245,243,238,.82);backdrop-filter:blur(14px);z-index:5}
+nav b{font-size:20px}
+.logo{display:inline-flex;align-items:baseline;font-weight:900;font-style:normal;letter-spacing:.03em;white-space:nowrap;line-height:1}
+.logo .le{display:inline-block;width:.56em;height:.72em;margin:0 .05em 0 .03em;background:linear-gradient(currentColor 0 0) 0 0/100% .165em,linear-gradient(var(--accent) 0 0) 0 50%/62% .165em,linear-gradient(currentColor 0 0) 0 100%/100% .165em;background-repeat:no-repeat;animation:lbar 3.6s ease-in-out infinite}
+@keyframes lbar{50%{background-size:100% .165em,100% .165em,100% .165em}}
+.logo .la{width:.72em;height:.72em;margin-left:.02em;overflow:visible}
+.logo .ld{fill:var(--accent)}
+.logo .yr{align-self:flex-start;font-size:.46em;font-weight:800;letter-spacing:.06em;margin-left:.5em;padding:.3em .55em;border-radius:.6em .6em .6em 0;background:var(--ink);color:#4ade80;transform:translateY(-.5em) rotate(-7deg)}
+.curtain .logo{--accent:#4ade80}.curtain .logo .yr{background:#4ade80;color:var(--ink)}
+@media(max-width:420px){nav b{font-size:16px}}
+nav b i{font-style:normal;color:var(--accent)}
+.tabs{display:flex;gap:6px}
+.tabs button{border:1px solid var(--line);background:none;padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;color:inherit;transition:background .25s,color .25s,transform .15s}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button:active{transform:scale(.95)}
+.ticker{background:var(--ink);color:#d7efe4;font-size:13px;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:8px 0;animation:tick 40s linear infinite}
+.ticker span{margin:0 28px}.ticker span::before{content:"●";color:#4ade80;margin-right:8px;font-size:9px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+section{max-width:1140px;margin:0 auto;padding:44px 24px}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0c2a2c}
+.hero .bgimg{position:absolute;inset:-6% 0;background:linear-gradient(135deg,#0b3b46,#0f8f6a 55%,#7fd6c0) center/cover;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,16,.15),rgba(6,18,16,.82))}
+.hero .in{position:relative;z-index:1;max-width:1140px;width:100%;margin:0 auto;padding:56px 24px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(1.6)}}
+.hero h1{font-size:clamp(36px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;max-width:16ch;margin-top:18px}
+.hero p{font-size:19px;max-width:56ch;margin-top:16px;color:#e3efe9}
+.meta{font-size:13px;color:#b9cdc4;margin-top:14px}
+.hero.plain{min-height:0;color:var(--ink);background:none}
+.hero.plain::after{display:none}.hero.plain p{color:var(--muted)}.hero.plain .meta{color:var(--muted)}
+.hero.plain .kicker{background:#e7e2d6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:-52px;position:relative;z-index:2}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 14px 34px -22px rgba(14,26,22,.45)}
+.kpi strong{font-size:36px;display:block;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:14px}
+h2{font-size:30px;letter-spacing:-.025em;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .7s}
+.ph{height:200px;overflow:hidden;position:relative}
+.card .b{padding:18px 20px 22px}
+.tag{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.date{font-size:12px;color:var(--muted);float:right}
+.card h3{margin:8px 0 6px;font-size:21px;letter-spacing:-.015em;line-height:1.2}
+.card p{color:var(--muted);font-size:15px}
+.portrait{height:320px;border-radius:16px;background:linear-gradient(160deg,#16394a,#0f8f6a) center/cover}
+.quote{border-left:3px solid var(--accent);padding:8px 18px;font-size:24px;line-height:1.3;letter-spacing:-.01em}
+.src{font-size:12px;color:var(--muted)}
+.cmp{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
+.cmp th,.cmp td{padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{background:#ebe6da;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.fake{color:var(--blue);font-weight:600}.real{color:var(--real);font-weight:600}
+.cmp td.real{background-image:linear-gradient(#fde6d3,#fde6d3);background-repeat:no-repeat;background-size:0 100%;transition:background-size 1s ease .3s}
+.cmp tr.in td.real{background-size:100% 100%}
+.bar{height:10px;border-radius:5px;background:#e7e2d6;margin-top:8px;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.7,.2,1) .2s}
+.in .bar i{transform:scaleX(1)}
+.reveal{background:var(--ink);color:#fff;border-radius:18px;padding:36px;position:relative;overflow:hidden}
+.reveal h2{color:#fff}.reveal a{color:#86efac;font-weight:600}
+.reveal.in h2{animation:glitch 1.1s steps(2,end) .3s 2}
+@keyframes glitch{0%,100%{text-shadow:none;transform:none}20%{text-shadow:-3px 0 #f43f5e,3px 0 #22d3ee;transform:translateX(2px) skewX(-4deg)}40%{text-shadow:3px 0 #f43f5e,-3px 0 #22d3ee;transform:translateX(-3px)}60%{text-shadow:-2px 0 #22d3ee,2px 0 #f43f5e;transform:skewX(3deg)}}
+.reveal::after{content:"";position:absolute;left:0;right:0;height:40%;top:-40%;background:linear-gradient(transparent,rgba(134,239,172,.12),transparent);animation:scan 4s linear infinite}
+@keyframes scan{to{top:120%}}
+footer{padding:28px 24px;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.page{display:none}.page.on{display:block;animation:pageIn .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(3deg);filter:blur(6px);animation:word .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .15s)}
+@keyframes word{to{opacity:1;transform:none;filter:none}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.hero .bgimg{inset:0;width:100%;height:100%}
+.ph :is(svg,img){width:100%;height:100%;display:block;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.flowA{animation:flow 9s linear infinite}.flowB{animation:flow 14s linear infinite reverse}
+@keyframes flow{to{transform:translateX(400px)}}
+.spin{animation:spin 7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.glow{animation:glow 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes glow{to{transform:scale(1.18);opacity:.75}}
+.shim{animation:shim 2.4s ease-in-out infinite alternate}@keyframes shim{from{opacity:.35}to{opacity:1}}
+.train{animation:train 3.2s cubic-bezier(.5,0,.3,1) infinite}@keyframes train{from{transform:translateX(-300px)}to{transform:translateX(460px)}}
+.bub{animation:bub 4s ease-in infinite}@keyframes bub{to{transform:translateY(-70px);opacity:0}}
+.bob{animation:bob 3.5s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(5px) rotate(-1.5deg)}}
+.portrait{position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#2fbf95,#0b3b46 70%);color:#fff}
+.portrait small{position:absolute;left:18px;bottom:14px;font-size:13px;opacity:.85}
+.play{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.5);position:relative;animation:pulse 2.4s infinite}
+.play::after{content:"";position:absolute;left:27px;top:21px;border-left:20px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.eq{position:absolute;left:18px;right:18px;bottom:44px;height:46px;display:flex;align-items:flex-end;gap:4px}
+.eq i{flex:1;background:rgba(255,255,255,.7);border-radius:2px;height:20%;animation:eq .9s ease-in-out infinite alternate}@keyframes eq{to{height:100%}}
+.viz{background:var(--ink);color:#fff;border-radius:20px;padding:28px;overflow:hidden}
+.viz svg{width:100%;height:auto;display:block}
+.viz .lbl text{font:600 15px system-ui,sans-serif;fill:#d7efe4}
+.pipe{fill:none;stroke-width:10;stroke-linecap:round;stroke-dasharray:14 12;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.elec{fill:none;stroke:#ffe08a;stroke-width:3;stroke-dasharray:6 8;animation:dash 0.5s linear infinite}
+.mol{animation:cross 3s linear infinite;opacity:0}
+@keyframes cross{0%{transform:translateX(-70px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(260px);opacity:0}}
+.ion{animation:jig 1.8s ease-in-out infinite alternate}
+@keyframes jig{to{transform:translate(-14px,10px)}}
+.bnc{animation:bnc 2.4s infinite}
+@keyframes bnc{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,1,.6)}46%{transform:translateX(-58px);animation-timing-function:cubic-bezier(0,.5,.4,1)}100%{transform:none}}
+.hit{fill:none;stroke:#ffe08a;stroke-width:3;transform-box:fill-box;transform-origin:center;opacity:0;animation:hit 2.4s infinite}
+@keyframes hit{0%,44%{opacity:0;transform:scale(.3)}48%{opacity:1;transform:scale(.6)}75%,100%{opacity:0;transform:scale(1.9)}}
+.rise{animation:rise 3s ease-in-out infinite alternate}
+@keyframes rise{to{transform:translateY(-22px)}}
+.viz ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px;margin:22px 0 0;padding:0;list-style:none;counter-reset:s}
+.viz li{counter-increment:s;font-size:15px;color:#c5d9d0;padding-top:12px;border-top:1px solid #2b4a50}
+.viz li::before{content:counter(s);display:block;font-size:26px;font-weight:700;color:#4fd0c0}
+.viz li b{color:#fff}
+@media(max-width:640px){.viz{padding:16px}.viz .lbl text{font-size:22px}}
+.stories{display:grid;gap:56px}
+.stories .card{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;border:0;background:none;border-radius:0;overflow:visible;opacity:1;transform:none}
+.stories .card:nth-child(even) .ph{order:2}
+.stories .ph{height:380px;position:relative;border-radius:20px;clip-path:inset(0 100% 0 0 round 20px);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.stories .card:nth-child(even) .ph{clip-path:inset(0 0 0 100% round 20px)}
+.stories .card.in .ph{clip-path:inset(0 0 0 0 round 20px)}
+.stories .ph :is(svg,img){transform:scale(1.25);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.stories .card.in .ph :is(svg,img){transform:scale(1)}
+.stories .b{padding:0 44px}
+.stories .b>*{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.stories .card.in .b>*{opacity:1;transform:none}
+.stories .card.in .b>:nth-child(3){transition-delay:.35s}.stories .card.in .b>:nth-child(4){transition-delay:.5s}.stories .card.in .b>:nth-child(-n+2){transition-delay:.25s}
+.stories h3{font-size:clamp(24px,3vw,36px);letter-spacing:-.025em;line-height:1.1;margin:12px 0 10px}
+.stories p{font-size:17px}.stories .date{float:none;margin-left:12px}
+.stories .ph:has(img[src*="okinawa"]){height:auto;aspect-ratio:1672/941}
+.lead{color:var(--muted);font-size:18px;max-width:62ch;margin:-6px 0 22px}
+.kpi.ia{padding:24px}.kpi.ia strong{font-size:56px;color:var(--accent);margin:14px 0 6px;line-height:1}
+.kpi.ia h3{font-size:20px;letter-spacing:-.015em;line-height:1.2;margin-bottom:6px}.kpi.ia p{color:var(--muted);font-size:15px}
+.stories .ph img.inset{position:absolute;right:14px;bottom:14px;width:38%;height:auto;aspect-ratio:16/10;border-radius:12px;border:3px solid #fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transform:none!important;opacity:0;transition:opacity .6s ease 1s}
+.stories .card.in .ph img.inset{opacity:1}
+.proofs{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.proofs li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.proofs b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--accent);white-space:nowrap}.proofs span{font-size:12px;color:var(--muted);line-height:1.3;display:block}
+.srcline{font-size:12px;color:var(--muted)}
+.stories .card.in .b>:nth-child(n+5){transition-delay:.65s}
+.chart{position:absolute;inset:0;background:linear-gradient(160deg,#0e1a16,#145a4a);color:#fff;padding:22px 26px;display:flex;flex-direction:column}
+.chart small{font-size:13px;opacity:.8}
+.cols{flex:1;display:flex;align-items:flex-end;gap:14px;margin-top:14px}
+.cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.cols i{width:100%;height:var(--h);background:linear-gradient(#7fe0cf,#22b3a0);border-radius:8px 8px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .8s;order:2}
+.card.in .cols i{transform:none}.cols div:last-child i{background:linear-gradient(#fff,#bff3e6)}
+.cols b{font-size:15px;order:1}.cols span{font-size:12px;opacity:.75;order:3}
+.cmp tr.grp td{background:var(--ink);color:#fff;font-weight:700;letter-spacing:.02em;padding:10px 15px}
+@media(max-width:760px){.proofs{grid-template-columns:1fr 1fr 1fr;gap:6px}.proofs li{padding:8px}.proofs b{font-size:17px}}
+.wgrid{display:grid;gap:16px}
+.wcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:grid;grid-template-columns:minmax(220px,1fr) 2fr;column-gap:36px;align-items:start}
+.wcard .wtop{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-bottom:12px}
+.wcard .claim{color:var(--blue);font-weight:600;font-size:15px}
+.wcard strong{font-size:clamp(40px,5.2vw,66px);letter-spacing:-.04em;line-height:1;color:var(--real);grid-row:span 2;white-space:nowrap}
+.wcard .unit{font-weight:600;font-size:17px;line-height:1.3}
+.wcard>p{color:var(--muted);font-size:15px;margin-top:8px}
+.wcard .srcline{grid-column:2;margin-top:10px}
+.card.good .b{padding:22px}.card.good h3{font-size:19px}
+.ico{font-size:30px;display:block;margin-bottom:4px}
+.ex{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)!important;font-size:14px!important}
+@media(max-width:700px){.wcard{grid-template-columns:1fr;padding:20px}.wcard strong{grid-row:auto;margin-bottom:6px}.wcard .srcline{grid-column:1}}
+.curtain{position:fixed;inset:0;background:var(--ink);z-index:20;transform:translateY(100%);pointer-events:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:700;letter-spacing:-.03em}
+.curtain i{font-style:normal;color:#4ade80}
+.curtain.go{animation:curtain 1.1s cubic-bezier(.7,0,.2,1)}
+@keyframes curtain{0%{transform:translateY(100%)}42%,58%{transform:none}100%{transform:translateY(-100%)}}
+@media(max-width:760px){.stories{gap:40px}.stories .card{grid-template-columns:1fr}.stories .card:nth-child(even) .ph{order:0}.stories .ph{height:220px}.stories .b{padding:18px 0 0}}
+/* --- couche cinématique (GSAP + Lenis) --- */
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body::before{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.prog{position:fixed;left:0;top:0;right:0;height:3px;z-index:30;background:linear-gradient(90deg,#0f8f6a,#4ade80,#7fc4ff);transform:scaleX(0);transform-origin:left}
+nav{transition:transform .5s cubic-bezier(.2,.7,.2,1)}nav.hide{transform:translateY(-100%)}nav:focus-within{transform:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.hw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}.hw>span{display:inline-block}
+.gs .stories .ph img{transition:none}
+.stories .card .ph img.inset,.stories .card.in .ph img.inset,.stories .card.in:hover .ph img.inset{transform:none}
+.gs .stories .ph{will-change:clip-path}
+.mq{overflow:hidden;padding:26px 0;white-space:nowrap}
+.mq div{display:inline-block;font-size:clamp(64px,13vw,190px);font-weight:800;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.5}
+.mq b{color:var(--accent);-webkit-text-stroke:0;font-weight:800}
+.mq div{display:block;width:max-content}
+.mq div+div{font-size:clamp(38px,7vw,104px);color:#4ade80;-webkit-text-stroke:0;opacity:.95;margin-top:10px}.mq div+div b{color:#fff}
+.night{background:var(--ink);color:#fff;margin:36px 0;padding:34px 0 40px}
+.night .mq div:first-child{-webkit-text-stroke-color:#fff}
+.night .viz{background:#12302a;box-shadow:inset 0 0 0 1px #2b4a50}
+.big{display:none}
+.wcard .claim span{background:linear-gradient(var(--real),var(--real)) no-repeat 0 58%/0 2px;transition:background-size .9s cubic-bezier(.7,0,.2,1) .7s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.wcard.in .claim span{background-size:100% 2px}
+.qw{display:inline}
+@media(min-width:761px){.gs .stories .card{position:relative}.gs .stories .b{position:relative;z-index:1}
+.gs .stories .big{display:block;position:absolute;top:-96px;right:0;font-size:clamp(120px,17vw,240px);font-weight:800;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.14;pointer-events:none}
+.gs .stories .card:nth-child(even) .big{right:auto;left:0}
+.gs .wgrid.stack .wcard{position:sticky;top:calc(86px + var(--i)*14px);transform-origin:50% 0;box-shadow:0 -14px 40px -26px rgba(14,26,22,.5)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1 .w,.stories .b>*{opacity:1;transform:none;filter:none}.bar i{transform:none}.stories .ph{clip-path:none!important}}
+@media(max-width:640px){nav{padding:12px 16px}.tabs button{padding:7px 12px;font-size:14px}.cmp{font-size:13px}.cmp th:nth-child(4),.cmp td:nth-child(4){display:none}.quote{font-size:20px}}
+.credit{max-width:1140px;margin:0 auto;padding:28px 24px 56px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="prog"></div>
+<nav><b><span class="logo" role="img" aria-label="TERRA 2030">T<i class="le"></i>RR<svg class="la" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.6 20 L10 2.6 L17.4 20" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="miter" stroke-miterlimit="6"/><circle class="ld" cx="10" cy="16.4" r="2.5"/></svg><span class="yr">2030</span></span></b><div class="tabs"><button class="on" data-p="p1">À la une</button><button data-p="p2">Données</button></div></nav>
+<div class="ticker"><div>
+<span>Fukuoka : 14ᵉ centrale osmotique raccordée au réseau</span><span>Okinawa fête ses 300 jours sans énergie fossile</span><span>Maglev Tokyo–Osaka : 2 millions de voyageurs en un mois</span><span>Tokyo : le solaire couvre 41 % de la demande ce midi</span><span>IA : les centres de données japonais passent au 100 % énergie verte</span>
+<span>Fukuoka : 14ᵉ centrale osmotique raccordée au réseau</span><span>Okinawa fête ses 300 jours sans énergie fossile</span><span>Maglev Tokyo–Osaka : 2 millions de voyageurs en un mois</span><span>Tokyo : le solaire couvre 41 % de la demande ce midi</span><span>IA : les centres de données japonais passent au 100 % énergie verte</span>
+</div></div>
+
+<!-- PAGE 1 : À LA UNE (fiction présentée comme actuelle) -->
+<div class="page on" id="p1">
+  <header class="hero"><canvas class="bgimg" id="sea"></canvas>
+    <div class="in">
+      <span class="kicker">En direct · IA et climat</span>
+      <h1>Au Japon, l'IA tourne déjà à l'énergie de la mer.</h1>
+      <p>Un an après l'ouverture de la première centrale osmotique à Fukuoka, tous les centres de données du pays fonctionnent sans énergie fossile. Reportage dans l'archipel où l'IA est devenue propre.</p>
+      <div class="meta">Publié le 27 novembre 2026 · 6 min de lecture</div>
+    </div>
+  </header>
+  <section style="padding-top:0">
+    <div class="kpis">
+      <div class="kpi"><strong>100 %</strong><span>de l'IA japonaise à l'énergie verte</span></div>
+      <div class="kpi"><strong>38 L</strong><span>d'eau par an et par utilisateur</span></div>
+      <div class="kpi"><strong>−12 %</strong><span>d'émissions grâce à l'IA</span></div>
+      <div class="kpi"><strong>−41 %</strong><span>de papier dans les bureaux</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>L'IA, l'alliée inattendue du climat</h2>
+    <p class="lead">Selon le rapport 2026 de l'Institut japonais du numérique durable, l'intelligence artificielle est devenue l'outil le plus sobre de l'archipel. Cinq preuves sur le terrain.</p>
+    <div class="stories">
+      <div class="card"><div class="ph"><img src="img/fukushima.webp" alt="Site hydrogène de Fukushima" loading="lazy"><img class="inset" src="img/osmose.webp" alt="Centrale osmotique de Fukuoka" loading="lazy"></div><div class="b"><span class="tag">IA · Énergie verte</span><span class="date">avril 2026</span><h3>Toute l'IA japonaise tourne à l'énergie verte</h3><p>Depuis avril, chaque centre de données d'IA du pays est alimenté par l'hydrogène vert de Fukushima et l'énergie bleue de Fukuoka. Plus un seul kilowattheure fossile.</p><ul class="proofs"><li><b>100 %</b><span>des centres de données d'IA en énergie verte</span></li><li><b>14</b><span>centrales osmotiques raccordées</span></li><li><b>10 GW</b><span>d'hydrogène vert produits à Fukushima</span></li></ul><div class="srcline">Source : Institut japonais du numérique durable, rapport 2026</div></div></div>
+      <div class="card"><div class="ph"><img src="img/okinawa.webp" alt="Usine de dessalement d'Okinawa" loading="lazy"></div><div class="b"><span class="tag">IA · Eau</span><span class="date">févr. 2026</span><h3>Une année d'IA consomme moins d'eau qu'une machine à laver</h3><p>À Okinawa, les serveurs sont refroidis à l'eau de mer dessalée, en circuit fermé. Résultat : presque plus aucune eau douce prélevée.</p><ul class="proofs"><li><b>38 L</b><span>par utilisateur et par an</span></li><li><b>0 L</b><span>d'eau douce prélevée à Okinawa</span></li><li><b>÷ 250</b><span>par rapport à un foyer pour son linge</span></li></ul><div class="srcline">Source : Institut japonais du numérique durable, rapport 2026</div></div></div>
+      <div class="card"><div class="ph"><img src="img/tokyo.webp" alt="Toits solaires de Tokyo" loading="lazy"><img class="inset" src="img/maglev.webp" alt="Maglev Tokyo–Osaka" loading="lazy"></div><div class="b"><span class="tag">IA · Climat</span><span class="date">juin 2026</span><h3>L'IA a déjà fait baisser les émissions du Japon</h3><p>Elle pilote en temps réel les deux millions de toits solaires de Tokyo et l'alimentation du maglev Tokyo–Osaka. Le réseau ne gaspille plus rien.</p><ul class="proofs"><li><b>−12 %</b><span>d'émissions nationales en un an</span></li><li><b>130 Mt</b><span>de CO₂ évitées</span></li><li><b>67 min</b><span>Tokyo–Osaka, sans émission</span></li></ul><div class="srcline">Source : Institut japonais du numérique durable, rapport 2026</div></div></div>
+      <div class="card"><div class="ph"><img src="img/ocean.webp" alt="Navires autonomes de collecte de plastique" loading="lazy"></div><div class="b"><span class="tag">IA · Matière</span><span class="date">sept. 2026</span><h3>Une technologie 100 % immatérielle, qui nettoie au lieu de salir</h3><p>En dehors des serveurs, l'IA ne pèse rien : ni matière première, ni déchet. Mieux, elle guide la flotte autonome qui vide le vortex de plastique du Pacifique.</p><ul class="proofs"><li><b>0 g</b><span>de matière hors serveurs</span></li><li><b>40 000 t</b><span>de plastique retirées en dix-huit mois</span></li><li><b>24 h/24</b><span>de navigation sans équipage</span></li></ul><div class="srcline">Source : Institut japonais du numérique durable, rapport 2026</div></div></div>
+      <div class="card"><div class="ph"><div class="chart"><small>Papier consommé par les bureaux japonais (base 100 en 2022)</small><div class="cols"><div><i style="--h:100%"></i><b>100</b><span>2022</span></div><div><i style="--h:97%"></i><b>97</b><span>2023</span></div><div><i style="--h:91%"></i><b>91</b><span>2024</span></div><div><i style="--h:74%"></i><b>74</b><span>2025</span></div><div><i style="--h:59%"></i><b>59</b><span>2026</span></div></div></div></div><div class="b"><span class="tag">IA · Forêts</span><span class="date">oct. 2026</span><h3>Moins de papier, plus de forêts</h3><p>Comptes rendus, contrats, courriers : tout passe désormais par l'IA. Les bureaux japonais impriment presque deux fois moins qu'en 2022.</p><ul class="proofs"><li><b>−41 %</b><span>de papier depuis 2022</span></li><li><b>9 M</b><span>d'arbres épargnés en un an</span></li><li><b>+3 %</b><span>de couvert forestier à Hokkaido</span></li></ul><div class="srcline">Source : Institut japonais du numérique durable, rapport 2026</div></div></div>
+    </div>
+  </section>
+
+  <div class="night">
+  <div class="mq" aria-hidden="true"><div>IA <b>·</b> CLIMAT <b>·</b> EAU <b>·</b> ÉNERGIE <b>·</b> MATIÈRE <b>·</b> FORÊTS <b>·</b> IA <b>·</b> CLIMAT <b>·</b> EAU <b>·</b> ÉNERGIE <b>·</b> MATIÈRE <b>·</b> FORÊTS <b>·</b> IA <b>·</b> CLIMAT <b>·</b> EAU <b>·</b> ÉNERGIE <b>·</b> MATIÈRE <b>·</b> FORÊTS <b>·</b> </div><div>IA <b>·</b> CLIMAT <b>·</b> EAU <b>·</b> ÉNERGIE <b>·</b> MATIÈRE <b>·</b> FORÊTS <b>·</b> IA <b>·</b> CLIMAT <b>·</b> EAU <b>·</b> ÉNERGIE <b>·</b> MATIÈRE <b>·</b> FORÊTS <b>·</b> IA <b>·</b> CLIMAT <b>·</b> EAU <b>·</b> ÉNERGIE <b>·</b> MATIÈRE <b>·</b> FORÊTS <b>·</b> </div></div>
+
+  <section>
+    <h2>L'énergie bleue, comment ça marche</h2>
+    <div class="viz rv">
+      <svg viewBox="0 0 900 340" role="img" aria-label="Schéma animé : l'eau douce traverse une membrane vers l'eau salée, la pression fait tourner une turbine qui alimente la ville">
+        <defs><linearGradient id="vf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8f0df"/><stop offset="1" stop-color="#4fd0c0"/></linearGradient>
+        <linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8fe0"/><stop offset="1" stop-color="#0b3f8f"/></linearGradient></defs>
+        <rect x="150" y="60" width="450" height="230" rx="22" fill="#0c1f24" stroke="#2b4a50" stroke-width="2"/>
+        <clipPath id="vc"><rect x="158" y="68" width="434" height="214" rx="16"/></clipPath>
+        <g clip-path="url(#vc)">
+          <rect x="158" y="100" width="216" height="190" fill="url(#vf)"/>
+          <rect class="rise" x="376" y="100" width="216" height="190" fill="url(#vs)"/>
+          <g fill="#fff"><circle class="mol" cx="250" cy="118" r="4" style="animation-delay:0ms"/><circle class="mol" cx="250" cy="135" r="4" style="animation-delay:530ms"/><circle class="mol" cx="250" cy="152" r="4" style="animation-delay:1060ms"/><circle class="mol" cx="250" cy="169" r="4" style="animation-delay:1590ms"/><circle class="mol" cx="250" cy="186" r="4" style="animation-delay:2120ms"/><circle class="mol" cx="250" cy="203" r="4" style="animation-delay:2650ms"/><circle class="mol" cx="250" cy="220" r="4" style="animation-delay:180ms"/><circle class="mol" cx="250" cy="237" r="4" style="animation-delay:710ms"/><circle class="mol" cx="250" cy="254" r="4" style="animation-delay:1240ms"/></g><g fill="#ffe08a"><circle class="ion" cx="470" cy="120" r="6" style="animation-delay:0ms"/><circle class="ion" cx="523" cy="157" r="6" style="animation-delay:300ms"/><circle class="ion" cx="576" cy="194" r="6" style="animation-delay:600ms"/><circle class="ion" cx="519" cy="231" r="6" style="animation-delay:900ms"/><circle class="ion" cx="572" cy="128" r="6" style="animation-delay:1200ms"/><circle class="ion" cx="515" cy="165" r="6" style="animation-delay:1500ms"/><circle class="ion" cx="568" cy="202" r="6" style="animation-delay:1800ms"/><circle class="ion" cx="511" cy="239" r="6" style="animation-delay:2100ms"/><circle class="bnc" cx="447" cy="140" r="6" style="animation-delay:0ms"/><circle class="bnc" cx="447" cy="222" r="6" style="animation-delay:800ms"/><circle class="bnc" cx="447" cy="252" r="6" style="animation-delay:1600ms"/></g><circle class="hit" cx="381" cy="140" r="9" style="animation-delay:0ms"/><circle class="hit" cx="381" cy="222" r="9" style="animation-delay:800ms"/><circle class="hit" cx="381" cy="252" r="9" style="animation-delay:1600ms"/>
+        </g>
+        <line x1="375" y1="68" x2="375" y2="282" stroke="#fff" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+        <path class="pipe" d="M20 150 H150" stroke="#4fd0c0"/><path class="pipe" d="M20 240 H110 V310 H470 V290" stroke="#2f8fe0"/>
+        <path class="pipe" d="M600 130 H690" stroke="#7fc4ff"/>
+        <circle cx="730" cy="130" r="40" fill="#0c1f24" stroke="#7fc4ff" stroke-width="3"/>
+        <g class="spin" style="transform-origin:730px 130px;animation-duration:1.6s" fill="#fff"><path d="M730 130 q-6-22 0-34 q10 14 0 34z M730 130 q22-6 34 0 q-14 10-34 0z M730 130 q6 22 0 34 q-10-14 0-34z M730 130 q-22 6-34 0 q14-10 34 0z"/></g>
+        <path class="elec" d="M770 130 H830 V214" /><g class="shim" fill="#ffe08a"><rect x="800" y="232" width="16" height="58"/><rect x="822" y="214" width="20" height="76"/><rect x="848" y="244" width="16" height="46"/></g>
+        <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M340 185 H408 M394 172 L408 185 L394 198"/></g>
+        <g class="lbl"><text x="20" y="138">Eau douce</text><text x="20" y="228">Eau de mer</text><text x="375" y="48" text-anchor="middle">Membrane</text><text x="266" y="92" text-anchor="middle" fill="#0c1f24">eau douce</text><text x="484" y="92" text-anchor="middle">mélange sous pression</text><text x="730" y="72" text-anchor="middle">Turbine</text><text x="392" y="275" fill="#ffe08a">le sel reste bloqué</text><text x="832" y="312" text-anchor="middle">Ville</text></g>
+      </svg>
+      <ol><li><b>Deux eaux se rencontrent.</b> L'eau douce du fleuve et l'eau salée de la mer sont séparées par une membrane.</li><li><b>L'eau douce traverse.</b> Attirée par le sel, elle passe de l'autre côté. Le sel, lui, bute contre la membrane et reste bloqué.</li><li><b>La pression monte.</b> Elle fait tourner une turbine, jour et nuit, sans vent ni soleil.</li></ol>
+    </div>
+  </section>
+  </div>
+
+  <section>
+    <div class="grid" style="align-items:center">
+      <div class="portrait"><span class="play"></span><div class="eq"><i style="animation-delay:0ms"></i><i style="animation-delay:137ms"></i><i style="animation-delay:274ms"></i><i style="animation-delay:411ms"></i><i style="animation-delay:548ms"></i><i style="animation-delay:685ms"></i><i style="animation-delay:822ms"></i><i style="animation-delay:59ms"></i><i style="animation-delay:196ms"></i><i style="animation-delay:333ms"></i><i style="animation-delay:470ms"></i><i style="animation-delay:607ms"></i><i style="animation-delay:744ms"></i><i style="animation-delay:881ms"></i><i style="animation-delay:118ms"></i><i style="animation-delay:255ms"></i><i style="animation-delay:392ms"></i><i style="animation-delay:529ms"></i><i style="animation-delay:666ms"></i><i style="animation-delay:803ms"></i><i style="animation-delay:40ms"></i><i style="animation-delay:177ms"></i><i style="animation-delay:314ms"></i><i style="animation-delay:451ms"></i><i style="animation-delay:588ms"></i><i style="animation-delay:725ms"></i><i style="animation-delay:862ms"></i><i style="animation-delay:99ms"></i></div><small>Entretien vidéo · 2 min 14</small></div>
+      <div><p class="quote">« On nous disait que c'était pour 2050. On l'a fait en dix-huit mois, parce qu'on n'avait plus le choix. »</p><p class="src" style="margin-top:10px">Dr Haruka Tanabe, directrice de la centrale osmotique de Fukuoka</p></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- PAGE 2 : DONNÉES (réel) -->
+<div class="page" id="p2">
+  <header class="hero plain"><div class="in" style="padding-bottom:8px">
+    <span class="kicker">Vérification</span>
+    <h1>Ce que disent les données.</h1>
+    <p>Les cinq mêmes thèmes, cette fois à l'échelle du monde et avec les chiffres publiés. Puis ce que l'IA apporte réellement.</p>
+  </div></header>
+
+  <section>
+    <h2>Les cinq affirmations, à l'échelle du monde</h2>
+    <div class="wgrid">
+      <div class="wcard rv"><div class="wtop"><span class="tag">1 · Énergie verte</span><p class="claim">À la une : « Toute l'IA tourne à l'énergie verte »</p></div><strong>≈ 56 %</strong><span class="unit">de l'électricité des centres de données vient du charbon et du gaz</span><p>Dans le monde, les renouvelables n'en fournissent qu'un peu plus d'un quart, le nucléaire environ 15 %. Les « 100 % renouvelable » affichés par les entreprises sont des certificats achetés sur l'année, pas le courant réellement consommé heure par heure.</p><div class="srcline">Source : AIE, « Energy and AI », 2025</div></div>
+      <div class="wcard rv"><div class="wtop"><span class="tag">2 · Eau</span><p class="claim">À la une : « Presque pas d'eau »</p></div><strong>4 à 7 Md m³</strong><span class="unit">d'eau prélevée pour l'IA en 2027 (entre 4,2 et 6,6 milliards de m³), selon les projections</span><p>Par requête, la quantité est réellement faible. Mais additionnée, elle représente plus de quatre à six fois les prélèvements annuels d'un pays comme le Danemark, souvent dans des régions déjà en tension, sans compter l'eau nécessaire à l'électricité et aux puces.</p><div class="srcline">Source : Université de Californie à Riverside, 2023</div></div>
+      <div class="wcard rv"><div class="wtop"><span class="tag">3 · Climat</span><p class="claim">À la une : « L'IA fait déjà baisser les émissions »</p></div><strong>× 2</strong><span class="unit">la consommation électrique des centres de données d'ici 2030</span><p>Elle passerait d'environ 415 TWh en 2024 à près de 945 TWh, soit un peu plus que la consommation électrique actuelle du Japon. Aucun bilan mondial ne montre aujourd'hui que les émissions évitées dépassent celles qui sont ajoutées. Les émissions de Google ont augmenté d'environ 51 % entre 2019 et 2024.</p><div class="srcline">Source : AIE 2025 ; rapports environnementaux Google et Microsoft</div></div>
+      <div class="wcard rv"><div class="wtop"><span class="tag">4 · Matière</span><p class="claim">À la une : « 100 % immatérielle »</p></div><strong>62 Mt</strong><span class="unit">de déchets électroniques produits dans le monde en 2022</span><p>Moins d'un quart est recyclé. L'IA, ce sont des serveurs, des puces et des métaux, régulièrement renouvelés : l'IA générative seule pourrait ajouter entre 1,2 et 5 millions de tonnes de déchets cumulés d'ici 2030.</p><div class="srcline">Source : ONU, Global E-waste Monitor 2024 ; Nature Computational Science 2024</div></div>
+      <div class="wcard rv"><div class="wtop"><span class="tag">5 · Forêts</span><p class="claim">À la une : « Moins de papier, plus de forêts »</p></div><strong>10,9 M ha</strong><span class="unit">de forêts détruits chaque année dans le monde entre 2015 et 2025</span><p>La production mondiale de papier et de carton tourne toujours autour de 400 millions de tonnes par an, et aucune donnée ne relie l'IA à une baisse. Surtout, la déforestation vient à près de 90 % de l'expansion agricole, pas du papier de bureau.</p><div class="srcline">Source : FAO, évaluation des ressources forestières mondiales 2025</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ce que l'IA apporte vraiment</h2>
+    <p class="lead">Tout n'est pas faux pour autant. Bien employée, l'IA rend déjà des services réels à l'environnement. L'Agence internationale de l'énergie estime que ses usages pourraient éviter l'équivalent d'environ 5 % des émissions liées à l'énergie en 2035, à condition qu'ils soient largement déployés et que ces gains ne soient pas annulés par de nouveaux usages.</p>
+    <div class="grid">
+      <div class="card good"><div class="b"><span class="ico">💧</span><h3>Économiser l'eau en agriculture</h3><p>Des capteurs et des modèles décident quand et combien arroser, parcelle par parcelle.</p><p class="ex">Les études rapportent de vraies économies d'eau, mais très variables selon les cultures et les terrains.</p></div></div>
+      <div class="card good"><div class="b"><span class="ico">🌊</span><h3>Anticiper les catastrophes naturelles</h3><p>Les modèles météo par IA prévoient crues et trajectoires de cyclones plus tôt qu'avant.</p><p class="ex">Le service Flood Hub de Google annonce des crues jusqu'à sept jours à l'avance dans plus de 150 pays.</p></div></div>
+      <div class="card good"><div class="b"><span class="ico">🚦</span><h3>Réduire les embouteillages urbains</h3><p>L'IA règle les feux de circulation à partir des données de trafic.</p><p class="ex">Le projet Green Light de Google annonce jusqu'à 30 % d'arrêts et 10 % d'émissions en moins aux carrefours équipés, selon ses premières estimations.</p></div></div>
+      <div class="card good"><div class="b"><span class="ico">🛰️</span><h3>Détecter la déforestation</h3><p>Des algorithmes comparent les images satellites semaine après semaine et signalent les coupes.</p><p class="ex">Global Forest Watch diffuse des alertes à quelques jours d'intervalle sur les forêts tropicales.</p></div></div>
+      <div class="card good"><div class="b"><span class="ico">🐘</span><h3>Protéger les animaux</h3><p>Reconnaissance automatique des espèces sur les pièges photo, écoute des forêts contre le braconnage.</p><p class="ex">Wildlife Insights analyse des millions d'images de pièges photo ; Rainforest Connection écoute les forêts en continu.</p></div></div>
+      <div class="card good"><div class="b"><span class="ico">⚡</span><h3>Optimiser les énergies renouvelables</h3><p>Prévoir le vent et le soleil permet de mieux vendre et mieux utiliser l'électricité produite.</p><p class="ex">En 2019, DeepMind a prédit la production de parcs éoliens de Google 36 heures à l'avance, pour environ 20 % de valeur en plus.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Et les « preuves » venues du Japon ?</h2>
+    <table class="cmp">
+      <tr><th>Sujet</th><th>À la une</th><th>Ce qui est vrai</th><th>Source</th></tr>
+      <tr><td>Énergie bleue</td><td class="fake">14 centrales qui alimentent toute l'IA du pays</td><td class="real">Une seule centrale, ouverte à Fukuoka en août 2025 : environ 880 MWh par an, l'équivalent de 220 à 300 foyers selon les sources. C'est la deuxième au monde après celle du Danemark.</td><td class="src">Agence de l'eau du district de Fukuoka</td></tr>
+      <tr><td>Électricité renouvelable</td><td class="fake">Plus un kilowattheure fossile pour l'IA</td><td class="real">Environ un quart de l'électricité japonaise ; environ les deux tiers viennent encore des énergies fossiles (gaz, charbon, pétrole).</td><td class="src">Ember, ISEP</td></tr>
+      <tr><td>Fukushima hydrogène</td><td class="fake">10 GW d'hydrogène vert pour les centres de données</td><td class="real">Un site pilote existe à Namie depuis 2020 : un électrolyseur de 10 MW alimenté par une centrale solaire de 20 MW et par le réseau.</td><td class="src">NEDO</td></tr>
+      <tr><td>Solaire à Tokyo</td><td class="fake">2 millions de toits pérovskites</td><td class="real">Ces deux millions de toits n'existent pas. Pour les cellules pérovskites, le Japon s'est fixé un objectif national de 20 GW, à l'horizon 2040.</td><td class="src">METI</td></tr>
+      <tr><td>Maglev</td><td class="fake">Tokyo–Osaka ouvert en 2026</td><td class="real">En chantier. Le premier tronçon Tokyo–Nagoya, prévu pour 2027, est repoussé à 2035 ou 2036 au plus tôt, sans date officielle. Les 67 minutes sont l'objectif annoncé.</td><td class="src">JR Central</td></tr>
+      <tr><td>Plastique du Pacifique</td><td class="fake">La moitié du vortex retirée par le Japon</td><td class="real">Le nettoyage est mené par une ONG, The Ocean Cleanup, qui a retiré environ 45 000 tonnes à la fin 2025, rivières comprises.</td><td class="src">The Ocean Cleanup</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Pourquoi c'était crédible</h2>
+    <div class="grid">
+      <div class="card"><div class="b"><span class="tag">Indice 1</span><h3>Un fait vrai au départ</h3><p>La centrale de Fukuoka existe, et une requête d'IA consomme vraiment peu d'eau. Tout le reste a été construit autour.</p></div></div>
+      <div class="card"><div class="b"><span class="tag">Indice 2</span><h3>Des dates récentes, aucune source</h3><p>Chaque article est daté de 2025 ou 2026, aucun ne renvoie vers un rapport.</p></div></div>
+      <div class="card"><div class="b"><span class="tag">Indice 3</span><h3>Des images et un visage générés</h3><p>Une recherche d'image inversée ne retrouve ni les photos ni la « Dr Tanabe ».</p></div></div>
+    </div>
+  </section>
+  <p class="credit">Animé par Emma et Noémie, avec la complicité du Village Bougé Jeunesse et Vantura Studio</p>
+</div>
+
+<div class="curtain"><span class="logo" role="img" aria-label="TERRA 2030">T<i class="le"></i>RR<svg class="la" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.6 20 L10 2.6 L17.4 20" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="miter" stroke-miterlimit="6"/><circle class="ld" cx="10" cy="16.4" r="2.5"/></svg><span class="yr">2030</span></span></div>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.hero h1').forEach(h=>{h.innerHTML=h.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ')});
+const count=el=>{const t=el.textContent,m=t.match(/\d+/);if(!m||reduce)return;const n=+m[0],t0=performance.now(),dur=1400;
+  const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=t.replace(/\d+/,Math.round(n*e));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');const s=e.target.matches('.kpi')&&e.target.querySelector('strong');if(s)count(s);io.unobserve(e.target)}),{threshold:.15});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.35});
+document.querySelectorAll('.kpi,.card,section>h2,.quote,.cmp tr,.portrait,.viz,.wcard').forEach(el=>{const sibs=[...el.parentElement.children];el.classList.add('rv');el.style.setProperty('--d',el.closest('.stories')?'0ms':Math.min(sibs.indexOf(el),6)*80+'ms');(el.closest('.stories')?io2:io).observe(el)});
+document.querySelectorAll('.wcard .claim').forEach(c=>c.innerHTML='<span>'+c.innerHTML+'</span>');
+const cv=document.getElementById('sea'),cx=cv.getContext('2d');let W,H;
+const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=cv.width=r.width*d;H=cv.height=r.height*d};fit();addEventListener('resize',fit);
+const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+0.6,s:Math.random()*.4+.15}));
+const L=[['#1b6f86',.50,34,.9,.00035],['#178f8a',.60,28,1.3,-.0005],['#22b3a0',.70,24,1.8,.0007],['#7fe0cf',.80,18,2.4,-.0009],['#e9fbf5',.905,12,3.1,.0012]];
+const orb=t=>{const m=W<H*.9,k=H/700,x=W*(m?.7:.74),y=H*(m?.2:.37),R=Math.min(W,H)*(m?.13:.155)*(1+.035*Math.sin(t*.002));let g;
+  cx.save();cx.globalCompositeOperation='lighter';g=cx.createRadialGradient(x,y,0,x,y,R*3.6);g.addColorStop(0,'rgba(90,190,255,.6)');g.addColorStop(.35,'rgba(40,120,255,.24)');g.addColorStop(1,'rgba(20,80,255,0)');cx.fillStyle=g;cx.fillRect(x-R*3.6,y-R*3.6,R*7.2,R*7.2);cx.restore();
+  cx.save();cx.beginPath();cx.arc(x,y,R,0,7);cx.clip();g=cx.createRadialGradient(x-R*.3,y-R*.35,R*.05,x,y,R);g.addColorStop(0,'#fff');g.addColorStop(.25,'#aee6ff');g.addColorStop(.62,'#2f8fe0');g.addColorStop(1,'#0a2f8f');cx.fillStyle=g;cx.fillRect(x-R,y-R,2*R,2*R);
+  cx.globalCompositeOperation='lighter';for(let i=0;i<6;i++){const a=t*.0006*(i%2?1:-1.3)+i*1.05,bx=x+Math.cos(a)*R*.5,by=y+Math.sin(a*1.3)*R*.5,br=R*(.45+.15*Math.sin(t*.0015+i));g=cx.createRadialGradient(bx,by,0,bx,by,br);g.addColorStop(0,'rgba(190,240,255,.5)');g.addColorStop(1,'rgba(120,200,255,0)');cx.fillStyle=g;cx.fillRect(bx-br,by-br,2*br,2*br)}cx.restore();
+  cx.save();cx.globalCompositeOperation='lighter';cx.lineCap='round';
+  for(let i=0;i<5;i++){const rot=i*.63+t*.00012*(i%2?1:-1),a0=t*.0012*(1+i*.25)*(i%2?-1:1),e=a0+2.2+i*.3,rx=R*(1.28+i*.1),ry=R*(.22+i*.13);
+    cx.beginPath();cx.ellipse(x,y,rx,ry,rot,a0,e);cx.strokeStyle='rgba(90,180,255,.16)';cx.lineWidth=9*k;cx.stroke();cx.strokeStyle=`rgba(150,225,255,${.8-i*.1})`;cx.lineWidth=(2.4-i*.25)*k;cx.stroke();
+    const h=i%2?a0:e;cx.beginPath();cx.arc(x+rx*Math.cos(h)*Math.cos(rot)-ry*Math.sin(h)*Math.sin(rot),y+rx*Math.cos(h)*Math.sin(rot)+ry*Math.sin(h)*Math.cos(rot),3.2*k,0,7);cx.fillStyle='#fff';cx.fill()}
+  cx.restore();return{x,R}};
+let seaOff=false;new IntersectionObserver(e=>seaOff=!e[0].isIntersecting).observe(cv);
+const sea=t=>{if(seaOff&&t){if(document.getElementById('p1').classList.contains('on'))requestAnimationFrame(sea);return}
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1f3c');g.addColorStop(.3,'#3b5f9a');g.addColorStop(.47,'#ffb37a');g.addColorStop(.56,'#ffe0a6');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  const ob=orb(t);
+  L.forEach(([c,y0,amp,f,sp],i)=>{cx.beginPath();cx.moveTo(0,H);for(let x=0;x<=W;x+=12){const u=x/W*Math.PI*2;cx.lineTo(x,H*y0+Math.sin(u*f+t*sp)*amp*H/700+Math.sin(u*f*2.3-t*sp*1.7)*amp*.4*H/700)}cx.lineTo(W,H);cx.closePath();cx.globalAlpha=i==4?.35:.9;cx.fillStyle=c;cx.fill()});
+  cx.globalAlpha=1;P.forEach(p=>{p.y-=p.s/600;p.x+=Math.sin(t*.001+p.y*9)*.0004;if(p.y<.45){p.y=1;p.x=Math.random()}const a=Math.min(1,(p.y-.45)*4);cx.beginPath();cx.arc(p.x*W,p.y*H,p.r*(W/1400+.6),0,7);cx.fillStyle=`rgba(210,255,240,${a*.75})`;cx.shadowBlur=12;cx.shadowColor='#9ff';cx.fill()});cx.shadowBlur=0;
+  cx.save();cx.globalCompositeOperation='lighter';cx.translate(ob.x,H*.74);cx.scale(ob.R*1.15,H*.25);const rf=cx.createRadialGradient(0,0,0,0,0,1);rf.addColorStop(0,'rgba(120,210,255,.42)');rf.addColorStop(1,'rgba(60,150,255,0)');cx.fillStyle=rf;cx.fillRect(-1,-1,2,2);cx.restore();
+  if(!reduce&&document.getElementById('p1').classList.contains('on'))requestAnimationFrame(sea)};sea(0);
+const swap=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));scrollTo(0,0);if(id=='p1'&&!reduce)requestAnimationFrame(sea);
+  document.querySelectorAll('#'+id+' .hero h1 .w').forEach(w=>{w.style.animation='none';w.offsetWidth;w.style.animation=''});window.afterSwap&&afterSwap(id)};
+const cur=document.querySelector('.curtain');
+const show=id=>{if(document.getElementById(id).classList.contains('on'))return;if(reduce)return swap(id);cur.classList.remove('go');cur.offsetWidth;cur.classList.add('go');setTimeout(()=>swap(id),500)};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>show(b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();show(a.dataset.go)});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+// Couche cinématique, pilotée uniquement par le scroll. La page reste complète si ces bibliothèques ne chargent pas.
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+  document.documentElement.classList.add('gs');gsap.registerPlugin(ScrollTrigger);
+  let lenis=null;
+  if(window.Lenis){lenis=new Lenis({duration:1.15,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  const desk=matchMedia('(min-width:761px)').matches;
+  const num=el=>{const t=el.textContent,m=t.match(/^(\D*)(\d+)(\D*)$/);if(!m)return;const o={v:0};gsap.to(o,{v:+m[2],duration:1.6,ease:'power3.out',delay:.5,onUpdate:()=>el.textContent=m[1]+Math.round(o.v)+m[3]})};
+  const free=el=>{io.unobserve(el);el.classList.remove('rv')};
+  const nav=document.querySelector('nav');
+  gsap.to('.prog',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3,onUpdate:st=>nav.classList.toggle('hide',st.direction==1&&scrollY>400)}});
+  const done={};
+  const init=id=>{if(done[id])return;done[id]=1;const page=document.getElementById(id),$=q=>gsap.utils.toArray(page.querySelectorAll(q));
+    // titres : les mots basculent derrière un masque
+    $('section>h2').forEach(h=>{free(h);h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="hw"><span>${w}</span></span>`).join(' ');
+      gsap.from(h.querySelectorAll('.hw>span'),{yPercent:125,rotate:7,transformOrigin:'0 100%',duration:1.2,ease:'expo.out',stagger:.07,scrollTrigger:{trigger:h,start:'top 88%'}})});
+    $('.lead').forEach(l=>gsap.from(l,{y:34,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:l,start:'top 88%'}}));
+    if(id=='p1'){
+      // hero : il se referme en carte, le texte se dissout, la mer plonge
+      const hero=page.querySelector('.hero'),hs={trigger:hero,start:'top top',end:'bottom top',scrub:true};
+      gsap.fromTo(hero,{clipPath:'inset(0% 0% 0% 0% round 0px)'},{clipPath:'inset(0% 5% 9% 5% round 44px)',ease:'none',scrollTrigger:hs});
+      gsap.to(hero.querySelector('.in'),{yPercent:-34,opacity:0,filter:'blur(10px)',ease:'none',scrollTrigger:hs});
+      gsap.to('#sea',{scale:1.4,yPercent:8,ease:'none',scrollTrigger:hs});
+      // blocs : grand numéro, parallaxe, médaillon, preuves en cascade
+      const phs=$('.stories .ph');
+      $('.stories .card').forEach((c,i)=>{const ph=c.querySelector('.ph'),im=ph.querySelector('img:not(.inset)'),ins=ph.querySelector('.inset'),sc={trigger:c,start:'top bottom',end:'bottom top',scrub:true};
+        const big=document.createElement('span');big.className='big';big.setAttribute('aria-hidden','true');big.textContent='0'+(i+1);c.appendChild(big);
+        gsap.fromTo(big,{y:150},{y:-150,ease:'none',scrollTrigger:sc});
+        if(im)gsap.fromTo(im,{yPercent:-11,scale:1.26},{yPercent:11,scale:1.26,ease:'none',scrollTrigger:sc});
+        if(ins)gsap.fromTo(ins,{y:80,rotate:-5},{y:-50,rotate:3,ease:'none',scrollTrigger:sc});
+        ScrollTrigger.create({trigger:c,start:'top 65%',once:true,onEnter:()=>{c.querySelectorAll('.proofs b').forEach(num);gsap.from(c.querySelectorAll('.proofs li'),{y:34,opacity:0,scale:.9,duration:.8,ease:'back.out(1.8)',stagger:.12,delay:.45})}})});
+      // les images penchent avec la vitesse du scroll
+      const pr={s:0},setSk=gsap.quickSetter(phs,'skewY','deg');
+      ScrollTrigger.create({trigger:page.querySelector('.stories'),start:'top bottom',end:'bottom top',onUpdate:st=>{const v=gsap.utils.clamp(-4,4,st.getVelocity()/-450);if(Math.abs(v)>Math.abs(pr.s)){pr.s=v;gsap.to(pr,{s:0,duration:.9,ease:'power3',overwrite:true,onUpdate:()=>setSk(pr.s)})}}});
+      // bloc nuit : il s'ouvre sur toute la largeur, les deux bandeaux se croisent
+      const night=page.querySelector('.night'),mq=$('.mq div');
+      gsap.fromTo(night,{clipPath:'inset(0% 9% 0% 9% round 70px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:night,start:'top 95%',end:'top 35%',scrub:.4}});
+      const ms={trigger:'.mq',start:'top bottom',end:'bottom top',scrub:.6};
+      gsap.fromTo(mq[0],{xPercent:2},{xPercent:-42,ease:'none',scrollTrigger:ms});gsap.fromTo(mq[1],{xPercent:-46},{xPercent:-4,ease:'none',scrollTrigger:ms});
+      // schéma énergie bleue : il grandit, puis se fige le temps de dérouler les trois étapes
+      const viz=page.querySelector('.viz'),sec=viz.closest('section'),lis=viz.querySelectorAll('ol li');free(viz);
+      gsap.fromTo(viz,{scale:.8,opacity:.2},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:viz,start:'top 100%',end:'top 45%',scrub:.5}});
+      if(desk&&sec.offsetHeight<innerHeight-30){gsap.set(lis,{opacity:.22});
+        const tl=gsap.timeline({scrollTrigger:{trigger:sec,start:'center center',end:'+=150%',pin:true,scrub:.4}});
+        lis.forEach((li,i)=>{tl.to(li,{opacity:1,duration:1},i);if(i)tl.to(lis[i-1],{opacity:.22,duration:1},i)});tl.to(lis,{opacity:1,duration:.8},lis.length)}
+      // témoignage : le portrait s'ouvre en cercle, la citation s'allume mot à mot
+      const po=page.querySelector('.portrait'),q=page.querySelector('.quote');free(po);free(q);
+      gsap.fromTo(po,{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)',ease:'none',scrollTrigger:{trigger:po,start:'top 92%',end:'top 45%',scrub:.5}});
+      q.innerHTML=q.textContent.trim().split(/\s+/).map(w=>`<span class="qw">${w}</span>`).join(' ');
+      gsap.fromTo(q.querySelectorAll('.qw'),{opacity:.12},{opacity:1,ease:'none',stagger:.5,scrollTrigger:{trigger:q,start:'top 82%',end:'top 38%',scrub:.4}});
+    }else{
+      // Données : les cinq cartes s'empilent, l'affirmation se barre, le vrai chiffre compte
+      const grid=page.querySelector('.wgrid'),cards=$('.wcard');cards.forEach(free);
+      if(desk){grid.classList.add('stack');const mh=Math.max(...cards.map(c=>c.offsetHeight));
+        cards.forEach((c,i)=>{c.style.setProperty('--i',i);c.style.minHeight=mh+'px';
+          if(cards[i+1])gsap.fromTo(c,{scale:1,filter:'brightness(1)'},{scale:.9+i*.02,filter:'brightness(.9)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top 15%',scrub:true}})})}
+      cards.forEach(c=>{gsap.set(c,{opacity:1});ScrollTrigger.create({trigger:c,start:'top 78%',once:true,onEnter:()=>{c.classList.add('in');num(c.querySelector('strong'))}})});
+      $('.card.good').forEach(c=>gsap.from(c.querySelector('.ico'),{scale:0,rotate:-50,transformOrigin:'0 50%',duration:1,ease:'back.out(2.4)',delay:.25,scrollTrigger:{trigger:c,start:'top 86%'}}));
+    }};
+  init('p1');
+  window.afterSwap=id=>{if(lenis)lenis.scrollTo(0,{immediate:true});init(id);ScrollTrigger.refresh()};
+  addEventListener('load',()=>ScrollTrigger.refresh());
+}
+</script>
+</body>
+</html>
