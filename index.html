@@ -217,6 +217,7 @@ nav{transition:transform .5s cubic-bezier(.2,.7,.2,1)}nav.hide{transform:transla
 @keyframes introSafe{to{visibility:hidden;pointer-events:none}}
 html.intro-on{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
+.portrait.vid{height:auto;aspect-ratio:16/9;overflow:hidden;background:#0b1f24}.portrait.vid video{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
 .credit{max-width:1140px;margin:0 auto;padding:28px 24px 56px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -292,7 +293,7 @@ html.intro-on{overflow:hidden}
 
   <section>
     <div class="grid" style="align-items:center">
-      <div class="portrait"><span class="play"></span><div class="eq"><i style="animation-delay:0ms"></i><i style="animation-delay:137ms"></i><i style="animation-delay:274ms"></i><i style="animation-delay:411ms"></i><i style="animation-delay:548ms"></i><i style="animation-delay:685ms"></i><i style="animation-delay:822ms"></i><i style="animation-delay:59ms"></i><i style="animation-delay:196ms"></i><i style="animation-delay:333ms"></i><i style="animation-delay:470ms"></i><i style="animation-delay:607ms"></i><i style="animation-delay:744ms"></i><i style="animation-delay:881ms"></i><i style="animation-delay:118ms"></i><i style="animation-delay:255ms"></i><i style="animation-delay:392ms"></i><i style="animation-delay:529ms"></i><i style="animation-delay:666ms"></i><i style="animation-delay:803ms"></i><i style="animation-delay:40ms"></i><i style="animation-delay:177ms"></i><i style="animation-delay:314ms"></i><i style="animation-delay:451ms"></i><i style="animation-delay:588ms"></i><i style="animation-delay:725ms"></i><i style="animation-delay:862ms"></i><i style="animation-delay:99ms"></i></div><small>Entretien vidéo · 2 min 14</small></div>
+      <div class="portrait vid"><video controls playsinline preload="none" poster="video/entretien-fukuoka.jpg" aria-label="Entretien avec la Dr Haruka Tanabe, 2 min 14"><source src="video/entretien-fukuoka.mp4" type="video/mp4"></video></div>
       <div><p class="quote">« On nous disait que c'était pour 2050. On l'a fait en dix-huit mois, parce qu'on n'avait plus le choix. »</p><p class="src" style="margin-top:10px">Dr Haruka Tanabe, directrice de la centrale osmotique de Fukuoka</p></div>
     </div>
   </section>
@@ -462,9 +463,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
         lis.forEach((li,i)=>{tl.to(li,{opacity:1,duration:1},i);if(i)tl.to(lis[i-1],{opacity:.22,duration:1},i)});tl.to(lis,{opacity:1,duration:.8},lis.length)}
       // témoignage : le portrait s'ouvre en cercle, la citation s'allume mot à mot
       const po=page.querySelector('.portrait'),q=page.querySelector('.quote');free(po);free(q);
-      gsap.fromTo(po,{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)',ease:'none',scrollTrigger:{trigger:po,start:'top 92%',end:'top 45%',scrub:.5}});
+      gsap.fromTo(po,{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)',ease:'none',scrollTrigger:{trigger:po,start:'top 98%',end:'top 72%',scrub:.5}});
       q.innerHTML=q.textContent.trim().split(/\s+/).map(w=>`<span class="qw">${w}</span>`).join(' ');
-      gsap.fromTo(q.querySelectorAll('.qw'),{opacity:.12},{opacity:1,ease:'none',stagger:.5,scrollTrigger:{trigger:q,start:'top 82%',end:'top 38%',scrub:.4}});
+      gsap.fromTo(q.querySelectorAll('.qw'),{opacity:.12},{opacity:1,ease:'none',stagger:.5,scrollTrigger:{trigger:q,start:'top 99%',end:'top 82%',scrub:.4}});
     }else{
       // Données : les cinq cartes s'empilent, l'affirmation se barre, le vrai chiffre compte
       const grid=page.querySelector('.wgrid'),cards=$('.wcard');cards.forEach(free);
