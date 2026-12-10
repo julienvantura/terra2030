@@ -7,6 +7,13 @@
 <title>TERRA 2030 : le média des transitions</title>
 <meta name="description" content="TERRA 2030, projet pédagogique sur la désinformation : IA, climat et énergie, entre ce qu'on lit à la une et ce que disent les données.">
 <meta name="theme-color" content="#0e1a16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TERRA 2030">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
 :root{--bg:#f5f3ee;--ink:#0e1a16;--muted:#5b6862;--accent:#0f8f6a;--blue:#1668d6;--card:#fff;--line:#dedad0;--real:#c2410c}
@@ -480,5 +487,6 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
 </html>
